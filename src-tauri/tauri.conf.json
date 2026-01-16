@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2.0",
+  "productName": "Kubestar",
+  "version": "0.1.0",
+  "identifier": "com.kubestar.app",
+  "build": {
+    "beforeBuildCommand": "cd web && npm run build",
+    "beforeDevCommand": "cd web && npm run dev",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Kubestar",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 768,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true,
+        "transparent": false
+      }
+    ],
+    "trayIcon": {
+      "iconPath": "icons/icon.png",
+      "iconAsTemplate": true
+    },
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "targets": "all",
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    }
+  },
+  "plugins": {
+    "shell": {
+      "sidecar": [
+        {
+          "name": "kubestar-server",
+          "args": true
+        }
+      ]
+    }
+  }
+}
